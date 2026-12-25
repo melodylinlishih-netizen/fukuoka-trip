@@ -1219,10 +1219,9 @@ body{
       </div>
       <div class="preset-row">
         <span class="lbl">快速帶入：</span>
-        <button type="button" class="preset" data-name="海膽餐 ニギル。（兩人）" data-amount="34760">海膽餐 ¥34,760</button>
+        <button type="button" class="preset" data-name="海膽餐 ニギル。（兩人）" data-amount="36420">海膽餐 ¥36,420</button>
         <button type="button" class="preset" data-name="Maison SPA（兩人）" data-amount="19500">Maison SPA ¥19,500</button>
         <button type="button" class="preset" data-name="美髮 taru（兩人）" data-amount="16000">美髮 taru ¥16,000</button>
-        <button type="button" class="preset" data-name="潮風號往返（兩人）" data-amount="2000">潮風號 ¥2,000</button>
         <button type="button" class="preset" data-name="太宰府西鐵來回（兩人）" data-amount="1920">太宰府西鐵 ¥1,920</button>
         <button type="button" class="preset" data-name="機場接送來回（兩人）" data-amount="2400" data-currency="TWD">機場接送來回 NT$2,400</button>
       </div>
@@ -1512,10 +1511,25 @@ el.innerHTML=html+'<p>穿衣提醒：12月底福岡偏冷，潮風號敞篷車�
   var expenses=[
     {name:'飯店 12/23–26 tripla（3 晚）',amount:121308,payer:'a',share:'half',currency:'JPY'},
     {name:'飯店 12/26–27 Booking.com（1 晚）',amount:44564,payer:'a',share:'half',currency:'JPY'},
-    {name:'橘系統手續費（兩人）',amount:880,payer:'a',share:'half',currency:'JPY'}
+    {name:'橘系統手續費（兩人）',amount:880,payer:'a',share:'half',currency:'JPY'},
+    {name:'計程車',amount:3300,payer:'a',share:'half',currency:'JPY'},
+    {name:'Number Shot',amount:7183,payer:'b',share:'half',currency:'JPY'},
+    {name:'水果',amount:1747,payer:'b',share:'half',currency:'JPY'},
+    {name:'喜柳',amount:3750,payer:'b',share:'half',currency:'JPY'},
+    {name:'超市採買',amount:800,payer:'b',share:'half',currency:'JPY'},
+    {name:'明太子',amount:810,payer:'a',share:'b',currency:'JPY'},
+    {name:'擷田神社甜點',amount:1820,payer:'b',share:'half',currency:'JPY'},
+    {name:'水果',amount:1978,payer:'b',share:'half',currency:'JPY'},
+    {name:'串燒午餐',amount:4560,payer:'b',share:'half',currency:'JPY'},
+    {name:'計程車天神到壽司店',amount:2200,payer:'a',share:'half',currency:'JPY'},
+    {name:'海膽餐 ニギル。（兩人）',amount:36420,payer:'b',share:'half',currency:'JPY'},
+    {name:'利樂園按摩',amount:17600,payer:'b',share:'half',currency:'JPY'},
+    {name:'天婦羅午餐',amount:3800,payer:'b',share:'half',currency:'JPY'},
+    {name:'下午茶甜點',amount:2516,payer:'b',share:'half',currency:'JPY'},
+    {name:'出汁鮨 橘晚餐',amount:12452,payer:'b',share:'half',currency:'JPY'}
   ];
   var $=function(id){return document.getElementById(id)};
-  try{var _sv=JSON.parse(localStorage.getItem('fukuoka2026-split-v1')||'null');if(_sv&&Array.isArray(_sv.expenses))expenses=_sv.expenses;}catch(e){}
+  try{var _sv=JSON.parse(localStorage.getItem('fukuoka2026-split-v2')||'null');if(_sv&&Array.isArray(_sv.expenses))expenses=_sv.expenses;}catch(e){}
   var nameA=$('name-a'), nameB=$('name-b'), payer=$('exp-payer'), share=$('exp-share'), currencyEl=$('exp-currency');
   var list=$('exp-list'), status=$('io-status');
 
@@ -1546,7 +1560,7 @@ el.innerHTML=html+'<p>穿衣提醒：12月底福岡偏冷，潮風號敞篷車�
   }
 
   function render(){
-    try{localStorage.setItem('fukuoka2026-split-v1',JSON.stringify({expenses:expenses,names:names(),rate:$('rate')?$('rate').value:''}))}catch(e){}
+    try{localStorage.setItem('fukuoka2026-split-v2',JSON.stringify({expenses:expenses,names:names(),rate:$('rate')?$('rate').value:''}))}catch(e){}
     syncLabels();
     var n=names();
     var totals={JPY:0,TWD:0};
