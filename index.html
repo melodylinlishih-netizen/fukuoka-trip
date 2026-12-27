@@ -1531,10 +1531,13 @@ el.innerHTML=html+'<p>穿衣提醒：12月底福岡偏冷，潮風號敞篷車�
     {name:'麵包+梅枝餅',amount:990,payer:'b',share:'half',currency:'JPY'},
     {name:'海膽、蝦',amount:2334,payer:'b',share:'half',currency:'JPY'},
     {name:'草莓甜點',amount:2800,payer:'b',share:'half',currency:'JPY'},
-    {name:'生魚片',amount:3280,payer:'b',share:'half',currency:'JPY'}
+    {name:'生魚片',amount:3280,payer:'b',share:'half',currency:'JPY'},
+    {name:'羅多倫',amount:430,payer:'b',share:'a',currency:'JPY'},
+    {name:'按摩',amount:12000,payer:'b',share:'half',currency:'JPY'},
+    {name:'計程車到機場',amount:2700,payer:'b',share:'half',currency:'JPY'}
   ];
   var $=function(id){return document.getElementById(id)};
-  try{var _sv=JSON.parse(localStorage.getItem('fukuoka2026-split-v3')||'null');if(_sv&&Array.isArray(_sv.expenses))expenses=_sv.expenses;}catch(e){}
+  try{var _sv=JSON.parse(localStorage.getItem('fukuoka2026-split-v4')||'null');if(_sv&&Array.isArray(_sv.expenses))expenses=_sv.expenses;}catch(e){}
   var nameA=$('name-a'), nameB=$('name-b'), payer=$('exp-payer'), share=$('exp-share'), currencyEl=$('exp-currency');
   var list=$('exp-list'), status=$('io-status');
 
@@ -1565,7 +1568,7 @@ el.innerHTML=html+'<p>穿衣提醒：12月底福岡偏冷，潮風號敞篷車�
   }
 
   function render(){
-    try{localStorage.setItem('fukuoka2026-split-v3',JSON.stringify({expenses:expenses,names:names(),rate:$('rate')?$('rate').value:''}))}catch(e){}
+    try{localStorage.setItem('fukuoka2026-split-v4',JSON.stringify({expenses:expenses,names:names(),rate:$('rate')?$('rate').value:''}))}catch(e){}
     syncLabels();
     var n=names();
     var totals={JPY:0,TWD:0};
